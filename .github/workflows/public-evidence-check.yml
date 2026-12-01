@@ -1,0 +1,36 @@
+name: Public evidence checks
+
+on:
+  push:
+    branches:
+      - phase2-feedback-2026-12-01
+    paths:
+      - ".github/workflows/public-evidence-check.yml"
+      - "phase2/feedback_revision/**"
+  pull_request:
+    paths:
+      - ".github/workflows/public-evidence-check.yml"
+      - "phase2/feedback_revision/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-public-aggregates:
+    name: Offline arithmetic and regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate public JSON
+        run: python -m json.tool phase2/feedback_revision/results_summary.json > /dev/null
+      - name: Check public aggregate arithmetic
+        run: python phase2/feedback_revision/verify_public_aggregates.py
+      - name: Run regression tests
+        run: python -m unittest discover -s phase2/feedback_revision -p 'test_*.py' -v
+      - name: Compile Python helpers
+        run: python -m compileall -q phase2/feedback_revision
