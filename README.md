@@ -1,7 +1,20 @@
 # AI251P Applied Computer Vision — Project 9
 
+[![Public evidence checks](https://github.com/sultan1443/KAUST-AI251P-Project9-Public/actions/workflows/public-evidence-check.yml/badge.svg?branch=phase2-feedback-2026-12-01)](https://github.com/sultan1443/KAUST-AI251P-Project9-Public/actions/workflows/public-evidence-check.yml)
+
 **Waste Recognition and Instance Segmentation on Conveyor Belts**  
 KAUST AI251P capstone | Five-member team | Academic research prototype
+
+## Project snapshot
+
+| Focus | Stack | Research status |
+| --- | --- | --- |
+| Conveyor-waste object detection | YOLO11n · M4 | Four known materials; original frozen Test box AP50 **0.348695** |
+| Instance segmentation & advisory pixel points | YOLO11n-seg · M5 | Original frozen Test mask AP50 **0.340408**; grasp not physically validated |
+| Local inference interface | FastAPI · PyTorch CPU · M8 | HTTP prototype; ONNX tested separately, not deployed |
+| Optional material-assistance study | ResNet18 retrieval · CLIP | Crop-level advisory experiments, not proven open-world sorting |
+
+**Explore:** [Architecture](phase2/ARCHITECTURE.md) · [Reproducibility](phase2/REPRODUCIBILITY.md) · [December evidence](phase2/feedback_revision/README.md) · [Contributing](CONTRIBUTING.md).
 
 ## Start here
 
@@ -26,6 +39,8 @@ The original **frozen ZeroWaste-f Test split contains 929 images**. The measurem
 The pipeline uses YOLO11n detection + YOLO11n-seg masks, matches same-class boxes and returns labels, bounding boxes, associated mask polygons, candidate pixel centroids and review flags. A local FastAPI service runs **PyTorch on CPU**. Exported ONNX models were tested separately; the HTTP service does **not** serve ONNX.
 
 **[21 November M8 follow-up checks](phase2/M8_FOLLOWUP_2026-11-21.md):** 25/25 HTTP responses succeeded for one repeated Validation image, p95 latency 643.95 ms, sampled process RSS 864.90 MiB; a separate ONNX comparison shows high geometric agreement *only on matched objects*, with unmatched predictions disclosed.
+
+**1 December Phase 2 feedback follow-up:** [supplementary M4/M5/M8 evidence summary](phase2/feedback_revision/RESULTS_2026-12-01.md), [public aggregate JSON](phase2/feedback_revision/results_summary.json) and [arithmetic verification tool](phase2/feedback_revision/verify_public_aggregates.py). These privately recorded experiments are **not** replacements for the original frozen Test AP above, and the revised academic report remains private.
 
 ### Scope and integrity
 

@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-01",
+  "status": "Public summary of private recorded evaluations, not a rerun",
+  "official_frozen_test": {
+    "images": 929,
+    "M4_box_map50": 0.348695,
+    "M4_box_map50_95": 0.228974,
+    "M5_mask_map50": 0.340408,
+    "M5_mask_map50_95": 0.210736
+  },
+  "m4_test_conf025": {
+    "images": 929,
+    "gt": 5055,
+    "tp": 2799,
+    "fp": 3102,
+    "fn": 2256,
+    "precision": 0.47433,
+    "recall": 0.55371,
+    "f1": 0.51095,
+    "false_positive_heuristics": {
+      "background_or_unannotated": 1574,
+      "poor_localization": 884,
+      "class_confusion": 362,
+      "partial_overlap_other_class": 252,
+      "duplicate_detection": 30
+    }
+  },
+  "m5_validation_sweep": {
+    "images": 451,
+    "configurations": 9,
+    "checkpoint": "frozen M5 Test checkpoint",
+    "best": {
+      "conf": 0.25,
+      "nms": 0.4,
+      "macro_f1": 0.47354,
+      "micro_f1": 0.4803
+    },
+    "historic_setting": {
+      "conf": 0.25,
+      "nms": 0.5,
+      "macro_f1": 0.47128,
+      "micro_f1": 0.47745
+    }
+  },
+  "m5_service_test_conf025": {
+    "images": 929,
+    "gt": 5055,
+    "tp": 2781,
+    "fp": 3081,
+    "fn": 2274,
+    "precision": 0.47441,
+    "recall": 0.55015,
+    "f1": 0.50948,
+    "false_positive_heuristics": {
+      "background_or_unannotated": 1807,
+      "imprecise_mask": 570,
+      "class_confusion": 480,
+      "partial_overlap_other_class": 91,
+      "box_match_mask_mismatch": 81,
+      "duplicate_mask_prediction": 52
+    }
+  },
+  "matched_pt_onnx_cocoeval_test": {
+    "images": 929,
+    "max_dets": [
+      1,
+      10,
+      100
+    ],
+    "M4_bbox": {
+      "pt_ap50": 0.331481,
+      "onnx_ap50": 0.329522,
+      "pt_ap50_95": 0.217115,
+      "onnx_ap50_95": 0.216491
+    },
+    "M5_service_mask": {
+      "pt_ap50": 0.333922,
+      "onnx_ap50": 0.333708,
+      "pt_ap50_95": 0.21089,
+      "onnx_ap50_95": 0.210094
+    }
+  },
+  "http_benchmark_validation": {
+    "images_per_backend": 200,
+    "warmups_per_backend": 10,
+    "pytorch": {
+      "success": 200,
+      "mean_ms": 484.269,
+      "p95_ms": 1032.758,
+      "p99_ms": 1419.057,
+      "throughput_images_s": 2.058,
+      "peak_rss_mib": 559.215
+    },
+    "onnx": {
+      "success": 200,
+      "mean_ms": 527.9,
+      "p95_ms": 710.987,
+      "p99_ms": 778.611,
+      "throughput_images_s": 1.889,
+      "peak_rss_mib": 712.43
+    }
+  },
+  "visual_review": {
+    "selected": 20,
+    "inspected_at_frame_level": 9,
+    "not_inspected": 11,
+    "per_object_confirmed": false
+  },
+  "limitations": [
+    "M5 service and frozen-Test checkpoints differ",
+    "Public aggregate check does not reproduce model inference",
+    "No physical conveyor or grasp test",
+    "No Test-driven model selection",
+    "No private artifacts redistributed"
+  ]
+}

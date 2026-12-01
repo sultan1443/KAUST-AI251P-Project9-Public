@@ -1,5 +1,7 @@
 # Phase 2 — Project 9: Conveyor Waste Recognition
 
+[System architecture](ARCHITECTURE.md) · [Reproducibility & environment](REPRODUCIBILITY.md) · [Feedback revision index](feedback_revision/README.md) · [Public CI](https://github.com/sultan1443/KAUST-AI251P-Project9-Public/actions/workflows/public-evidence-check.yml)
+
 **KAUST AI251P Applied Computer Vision · Five-person team · M4, M5, M8 and two extensions**
 
 > **Review status:** documented source and measured private evidence, with remaining release/reproducibility checks. The public repository is not a complete weight-and-data bundle. The course-submitted report is private.
@@ -35,6 +37,17 @@ The four materials are **cardboard, metal, rigid plastic, soft plastic**. Candid
 | **M8 latest follow-up** | [M8_FOLLOWUP_2026-11-21.md](M8_FOLLOWUP_2026-11-21.md) | Team's saved Colab HTTP, ONNX and mask-comparison measurements |
 | Privacy before publication | [RELEASE_PRIVACY_CHECKLIST.md](RELEASE_PRIVACY_CHECKLIST.md) | Review gates; do not upload checkpoints or private report |
 
+## Public, dependency-free verification
+
+The repository now includes a continuous check of recorded aggregate arithmetic. Run without dataset access, model weights or ML libraries:
+
+```bash
+python phase2/feedback_revision/verify_public_aggregates.py
+python -m unittest discover -s phase2/feedback_revision -p 'test_*.py' -v
+```
+
+These tests verify internal consistency and rejection of corrupted records **only**. They do not independently reproduce inference or the private evaluations. See [Reproducibility](REPRODUCIBILITY.md).
+
 ## W&B training evidence
 
 - [M4 detection run — `epqdtowi`](https://forge.coreweave.com/wandb/sultan--almutairi/AI251P-Waste-Phase2/runs/epqdtowi?nw=nwusersultanalmutairi) — recorded detection run; completion state not independently established by this README.
@@ -63,6 +76,16 @@ Additional evidence kept distinct from the above Test results:
 - M8: manifest-checked PyTorch service, structured JSON, timed HTTP experiments, ONNX exports and bounded parity audits. See [21 Nov follow-up](M8_FOLLOWUP_2026-11-21.md).
 - Two five-member extensions: **ResNet18 image retrieval** and **CLIP four-known-material suggestions**, compared to an RGB-histogram baseline on 200 balanced frozen Test ground-truth crops. These are **crop-level advisory checks**, not end-to-end/unknown-class recognition.
 - Separate TACO domain audit: **227 selected images**, M4 box mAP50 **6.99%**; neither a substitute for ZeroWaste Test nor a controlled domain-shift experiment.
+
+## Follow-up to instructor feedback — 1 December 2026
+
+See [the December supplementary evidence summary](feedback_revision/RESULTS_2026-12-01.md), [structured aggregates](feedback_revision/results_summary.json), [revision log](feedback_revision/CHANGELOG.md), and [aggregate verification tool](feedback_revision/verify_public_aggregates.py).
+
+The added studies include: M4 operating-point Test diagnostics (2,799 TP / 3,102 FP / 2,256 FN), a nine-setting M5 confidence/NMS **Validation** study, separate M5 **service-weight** mask diagnostics, a retrospective paired PT/ONNX COCOeval comparison, 20-image raw output checks, and an isolated 200-distinct-image-per-backend HTTP benchmark.
+
+**Interpretation boundaries:** These new studies are retrospective supplemental evidence, **not a replacement** for the original frozen Test AP table above. The M5 service and frozen-Test checkpoints differ. Raw numerical parity is not full postprocessed-output parity. The original HTTP service still uses PyTorch, and the safe-pick candidate was not deployed. The human visual error review included 9 inspected frames from 20 prepared; physical conveyor performance was not tested.
+
+Raw datasets, model checkpoints, detailed private JSON, visual-review images and the course PDF remain outside the public repository. The review branch and draft PR are not a completed release.
 
 ## Running the M8 prototype
 
