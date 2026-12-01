@@ -27,6 +27,8 @@ The pipeline uses YOLO11n detection + YOLO11n-seg masks, matches same-class boxe
 
 **[21 November M8 follow-up checks](phase2/M8_FOLLOWUP_2026-11-21.md):** 25/25 HTTP responses succeeded for one repeated Validation image, p95 latency 643.95 ms, sampled process RSS 864.90 MiB; a separate ONNX comparison shows high geometric agreement *only on matched objects*, with unmatched predictions disclosed.
 
+**1 December Phase 2 feedback follow-up:** [supplementary M4/M5/M8 evidence summary](phase2/feedback_revision/RESULTS_2026-12-01.md), [public aggregate JSON](phase2/feedback_revision/results_summary.json) and [arithmetic verification tool](phase2/feedback_revision/verify_public_aggregates.py). These privately recorded experiments are **not** replacements for the original frozen Test AP above, and the revised academic report remains private.
+
 ### Scope and integrity
 
 - This public branch contains reviewed/sanitized code and selected metadata. It is **not a self-contained reproduction of every experiment**.
