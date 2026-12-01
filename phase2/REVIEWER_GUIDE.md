@@ -11,6 +11,17 @@
 4. **Measured evidence:** [evidence map](PHASE2_EVIDENCE_STATUS.md) and [21 November HTTP/ONNX follow-up](M8_FOLLOWUP_2026-11-21.md).
 5. **Report/figures/private raw evidence:** provided through the course's official private submission, **not** redistributed in this public repository.
 
+## December feedback evidence (new)
+
+The [December 1 follow-up](feedback_revision/RESULTS_2026-12-01.md) covers supplementary M4 Test operating-point/error analysis, M5 Validation confidence/NMS sweep and service-weight mask diagnostics, matching service-model PT/ONNX COCOeval, raw numerical parity and 200-distinct-Validation-image HTTP benchmarking.
+
+- [Public numeric summary](feedback_revision/results_summary.json) and [arithmetic check script](feedback_revision/verify_public_aggregates.py): verify internal arithmetic only. **They do not rerun Test or recreate private measurements**.
+- [Revision changelog](feedback_revision/CHANGELOG.md) identifies the December additions.
+- The original frozen Test AP and original submitted report remain historically unchanged; M5 service/frozen-Test checkpoints are **not the same**.
+- Final output differences remain after ONNX export, and ONNX was **not deployed in the original FastAPI service**.
+- Only 9/20 targeted visual error frames received frame-level notes; no complete human adjudication or physical conveyor test is claimed.
+- Detailed outputs, protected images, model binaries and the revised integrated academic PDF are distributed only via the approved **private** course channel.
+
 ## Direct W&B run navigation
 
 - [M4 detection run — `epqdtowi`](https://forge.coreweave.com/wandb/sultan--almutairi/AI251P-Waste-Phase2/runs/epqdtowi?nw=nwusersultanalmutairi) — recorded detection run; completion state not independently established by this README.
