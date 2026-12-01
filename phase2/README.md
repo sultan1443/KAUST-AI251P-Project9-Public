@@ -64,6 +64,16 @@ Additional evidence kept distinct from the above Test results:
 - Two five-member extensions: **ResNet18 image retrieval** and **CLIP four-known-material suggestions**, compared to an RGB-histogram baseline on 200 balanced frozen Test ground-truth crops. These are **crop-level advisory checks**, not end-to-end/unknown-class recognition.
 - Separate TACO domain audit: **227 selected images**, M4 box mAP50 **6.99%**; neither a substitute for ZeroWaste Test nor a controlled domain-shift experiment.
 
+## Follow-up to instructor feedback — 1 December 2026
+
+See [the December supplementary evidence summary](feedback_revision/RESULTS_2026-12-01.md), [structured aggregates](feedback_revision/results_summary.json), [revision log](feedback_revision/CHANGELOG.md), and [aggregate verification tool](feedback_revision/verify_public_aggregates.py).
+
+The added studies include: M4 operating-point Test diagnostics (2,799 TP / 3,102 FP / 2,256 FN), a nine-setting M5 confidence/NMS **Validation** study, separate M5 **service-weight** mask diagnostics, a retrospective paired PT/ONNX COCOeval comparison, 20-image raw output checks, and an isolated 200-distinct-image-per-backend HTTP benchmark.
+
+**Interpretation boundaries:** These new studies are retrospective supplemental evidence, **not a replacement** for the original frozen Test AP table above. The M5 service and frozen-Test checkpoints differ. Raw numerical parity is not full postprocessed-output parity. The original HTTP service still uses PyTorch, and the safe-pick candidate was not deployed. The human visual error review included 9 inspected frames from 20 prepared; physical conveyor performance was not tested.
+
+Raw datasets, model checkpoints, detailed private JSON, visual-review images and the course PDF remain outside the public repository. The review branch and draft PR are not a completed release.
+
 ## Running the M8 prototype
 
 Read [REVIEWER_GUIDE.md](REVIEWER_GUIDE.md) before installation. The source **requires the exact private authorized checkpoints** and an environment with the right PyTorch CPU builds. It verifies model-file SHA256 on startup. The API binds to localhost for tests; do not publicly expose this unauthenticated prototype.
