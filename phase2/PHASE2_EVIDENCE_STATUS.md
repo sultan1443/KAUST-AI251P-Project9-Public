@@ -1,6 +1,25 @@
 # Phase 2 — evidence-to-claim map (review branch)
 
-**Updated 22 November 2026** from the team's 21-page course report and saved Colab records. These are **reported measurements with private supporting artifacts**, **not** experiments rerun by GitHub. See [reviewer guide](REVIEWER_GUIDE.md) and [M8 follow-up](M8_FOLLOWUP_2026-11-21.md).
+**Historical baseline: 22 November 2026** from the team's 21-page course report and saved Colab records. These are **reported measurements with private supporting artifacts**, **not** experiments rerun by GitHub. See [reviewer guide](REVIEWER_GUIDE.md) and [M8 follow-up](M8_FOLLOWUP_2026-11-21.md).
+
+## Current supplementary evidence (1 December 2026)
+
+The following privately executed studies were added after the original 21-page course submission. See the [full public aggregate summary](feedback_revision/RESULTS_2026-12-01.md), [structured metrics](feedback_revision/results_summary.json) and [arithmetic-only checker](feedback_revision/verify_public_aggregates.py).
+
+| Area | New measured record | Caveat |
+| --- | --- | --- |
+| M4 annotation audit | 20 random images, 114 boxes | Some semantic labels ambiguous; visual inspection is not full annotation correctness |
+| M4 Test point/errors | 929 images; TP 2799, FP 3102, FN 2256; size and geometric overlap/irregularity breakdowns | FP causes are heuristic; no Test tuning |
+| M5 masks and thresholds | 95 source masks assessed; 9-setting confidence/NMS sweep over 451 Val images | Best validation macro F1 0.47354; different M5 service and frozen-Test checkpoints |
+| M5 service Test masks | TP 2781, FP 3081, FN 2274 on 929 Test images | Separate **service** checkpoint and polygon-derived mask protocol, not official frozen M5 result |
+| PT/ONNX Test accuracy | Same 929 Test frames, paired retrospective COCOeval at maxDets 1/10/100 | Different evaluator and annotation policy from frozen Ultralytics results |
+| M8 latency/memory | 10 warmups + 200 different Val images per backend, 200/200 success each, P99 and peak process RSS | Sequential CPU tests; no real conveyor-speed validation |
+| Raw/final parity | 20 raw-tensor Validation images and 451 postprocessed Validation images | Numeric raw agreement does **not** mean identical final predictions |
+| Visual / extensions | 20 targeted review frames prepared; 9 frame-level notes; 5 detector-crop requests; 60 external CLIP samples | 11 images remain unreviewed individually; no robust open-set or physical-grasp proof |
+
+**Original frozen Test AP was not changed.** Follow-up Test diagnostics were not used to choose models or thresholds.
+
+## Historical evidence table (through 22 November 2026)
 
 | Area | Recorded evidence | Evaluation scope / caveat | Public source |
 | --- | --- | --- | --- |
@@ -22,15 +41,15 @@
 | Extension B: CLIP suggestions | Same 200 Test GT crops: accuracy **38.0%**, histogram **37.5%**, macro F1 **0.3585** vs baseline **0.3714** | No overall superiority or unknown-class rejection proved | Private report and extension evidence |
 | Team and course submission | Five members jointly contributed, with primary focus areas; report/source ZIP via Blackboard | Names and university IDs retained in private course documents | [reviewer guide](REVIEWER_GUIDE.md) |
 
-## Critical open items — do not overstate completion
+## Remaining limitations after 1 December 2026
 
-1. **M4:** no full frozen-Test Precision/Recall/F1 directly measured at service confidence 0.25; no complete Test recall-by-size or full FP localization/duplicate taxonomy. The old 451-image Validation build is not available in the latest Colab working directory; do not substitute Test.
-2. **M5:** three batch montages were qualitatively reviewed, but manually verified individual-mask count and full-Test mean IoU/Dice/counting behavior are not established; the 24-image and 451-image Validation audits have different protocols.
-3. **M8:** bounded fresh-notebook team smoke succeeded using authorized private weights, but the public source alone cannot run checkpoints; full ONNX parity does not hold across all predictions; no hosted authenticated service or industrial belt-rate benchmark.
-4. **Extensions:** experiments advise only four known materials, not true unknown-material rejection; GT crops do not establish end-to-end performance.
-5. **Release:** public GitHub branch and PR remain review candidates pending explicit privacy review, member approval and final source/release decision.
+1. **M4:** New 929-image Test metrics and geometric FP categories exist, but individual root causes, deformation and missing labels were not independently established for each error. The historical served threshold choice cannot be reconstructed after the fact.
+2. **M5:** A counted source-mask audit and Validation confidence/NMS sweep exist. Distinguish the original frozen-Test checkpoint from the service checkpoint and the respective mask-evaluation protocols. Error categories are algorithmic, not a fully verified human taxonomy.
+3. **M8:** PT/ONNX raw tensor closeness is supported on 20 Validation images, but final predictions differ on the full 451-image Validation audit. The original HTTP service remains PyTorch; a safe-pick candidate was tested only in isolation. No physical belt speed, line-rate acceptance or robotic grasp success was measured.
+4. **Extensions:** Detector-crop and external-material samples are small. No generalized open-world sorter, unknown-class rejection guarantee or operator productivity benefit is established.
+5. **Human review and release:** Nine of 20 targeted Test frame visualizations have frame-level observations; not all boxes and masks received per-instance adjudication. The public GitHub branch/PR still requires privacy/source review and team approval. No private course PDF, images, weights or detailed evidence JSON were published.
 
-The original frozen Test remains once-only. Any new analysis must use legitimate Validation or separate clearly labeled evidence, not re-tune against Test.
+The original frozen Test remains the official historical evaluation. All December Test work is retrospective and is not used to select a different checkpoint or threshold.
 
 ## Primary evidence not redistributed publicly
 
