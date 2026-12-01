@@ -1,7 +1,20 @@
 # AI251P Applied Computer Vision — Project 9
 
+[![Public evidence checks](https://github.com/sultan1443/KAUST-AI251P-Project9-Public/actions/workflows/public-evidence-check.yml/badge.svg?branch=phase2-feedback-2026-12-01)](https://github.com/sultan1443/KAUST-AI251P-Project9-Public/actions/workflows/public-evidence-check.yml)
+
 **Waste Recognition and Instance Segmentation on Conveyor Belts**  
 KAUST AI251P capstone | Five-member team | Academic research prototype
+
+## Project snapshot
+
+| Focus | Stack | Research status |
+| --- | --- | --- |
+| Conveyor-waste object detection | YOLO11n · M4 | Four known materials; original frozen Test box AP50 **0.348695** |
+| Instance segmentation & advisory pixel points | YOLO11n-seg · M5 | Original frozen Test mask AP50 **0.340408**; grasp not physically validated |
+| Local inference interface | FastAPI · PyTorch CPU · M8 | HTTP prototype; ONNX tested separately, not deployed |
+| Optional material-assistance study | ResNet18 retrieval · CLIP | Crop-level advisory experiments, not proven open-world sorting |
+
+**Explore:** [Architecture](phase2/ARCHITECTURE.md) · [Reproducibility](phase2/REPRODUCIBILITY.md) · [December evidence](phase2/feedback_revision/README.md) · [Contributing](CONTRIBUTING.md).
 
 ## Start here
 

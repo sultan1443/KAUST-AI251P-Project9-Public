@@ -1,5 +1,12 @@
 # Phase 2 feedback revision changelog
 
+## 2 December 2026 — repository presentation and public checks
+
+- Added [architecture](../ARCHITECTURE.md) and [reproducibility boundaries](../REPRODUCIBILITY.md) for reviewers.
+- Added standard-library regression tests for public aggregate arithmetic and a minimal [GitHub Actions workflow](../../.github/workflows/public-evidence-check.yml). CI only checks recorded public data; it does **not** rerun private model evaluations.
+- Improved repository landing-page navigation and added [contribution/privacy policy](../../CONTRIBUTING.md).
+- Kept the review pull request in draft; no merge to the repository default branch.
+
 ## 1 December 2026
 
 The team recorded additional private evaluations after receiving detailed course feedback. The following **public-source documentation** was added without distributing private checkpoints, images, grades or raw evaluation files:

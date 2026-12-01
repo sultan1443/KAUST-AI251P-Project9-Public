@@ -1,5 +1,7 @@
 # Phase 2 — Project 9: Conveyor Waste Recognition
 
+[System architecture](ARCHITECTURE.md) · [Reproducibility & environment](REPRODUCIBILITY.md) · [Feedback revision index](feedback_revision/README.md) · [Public CI](https://github.com/sultan1443/KAUST-AI251P-Project9-Public/actions/workflows/public-evidence-check.yml)
+
 **KAUST AI251P Applied Computer Vision · Five-person team · M4, M5, M8 and two extensions**
 
 > **Review status:** documented source and measured private evidence, with remaining release/reproducibility checks. The public repository is not a complete weight-and-data bundle. The course-submitted report is private.
@@ -34,6 +36,17 @@ The four materials are **cardboard, metal, rigid plastic, soft plastic**. Candid
 | **Exact evidence scope** | [PHASE2_EVIDENCE_STATUS.md](PHASE2_EVIDENCE_STATUS.md) | Measured results vs missing/limited results |
 | **M8 latest follow-up** | [M8_FOLLOWUP_2026-11-21.md](M8_FOLLOWUP_2026-11-21.md) | Team's saved Colab HTTP, ONNX and mask-comparison measurements |
 | Privacy before publication | [RELEASE_PRIVACY_CHECKLIST.md](RELEASE_PRIVACY_CHECKLIST.md) | Review gates; do not upload checkpoints or private report |
+
+## Public, dependency-free verification
+
+The repository now includes a continuous check of recorded aggregate arithmetic. Run without dataset access, model weights or ML libraries:
+
+```bash
+python phase2/feedback_revision/verify_public_aggregates.py
+python -m unittest discover -s phase2/feedback_revision -p 'test_*.py' -v
+```
+
+These tests verify internal consistency and rejection of corrupted records **only**. They do not independently reproduce inference or the private evaluations. See [Reproducibility](REPRODUCIBILITY.md).
 
 ## W&B training evidence
 

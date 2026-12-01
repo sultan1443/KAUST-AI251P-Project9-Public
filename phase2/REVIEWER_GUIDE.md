@@ -1,5 +1,7 @@
 # Phase 2 reviewer quickstart
 
+**Reviewer update (2 December 2026):** [Architecture](ARCHITECTURE.md) · [Reproduction boundaries](REPRODUCIBILITY.md) · [Measured feedback results](feedback_revision/RESULTS_2026-12-01.md) · [Public arithmetic CI](https://github.com/sultan1443/KAUST-AI251P-Project9-Public/actions/workflows/public-evidence-check.yml). Private weights/images are not hosted.
+
 **Project 9 — Waste Recognition and Instance Segmentation on Conveyor Belts**  
 **For instructor / teaching-assistant review** · Five-member team · M4 (12), M5 (12), M8 (11), extensions A/B (5+5): total 45 available points. This is **rubric information, not a self-assigned score**.
 
